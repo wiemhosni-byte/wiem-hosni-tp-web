@@ -1,155 +1,147 @@
 
 
-const category = document.getElementById("category");
-const amount = document.getElementById("amount");
-const fromUnit = document.getElementById("fromUnit");
-const toUnit = document.getElementById("toUnit");
-const result = document.getElementById("result");
-const convertBtn = document.getElementById("convertBtn");
-const swapBtn = document.getElementById("swapBtn");
-const message = document.getElementById("message");
+const taskInput = document.getElementById("taskInput");
+const addBtn = document.getElementById("addBtn");
+const taskList = document.getElementById("taskList");
+const remainingTasks = document.getElementById("remainingTasks");
+const errorMessage = document.getElementById("errorMessage");
+const clearBtn = document.getElementById("clearBtn");
+const filterButtons = document.querySelectorAll(".filter-btn");
 
 
-const units = {
-    length: {
-        m: 1,
-        km: 1000,
-        cm: 0.01
-    },
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let currentFilter = "all";
 
-    mass: {
-        kg: 1,
-        g: 0.001,
-        mg: 0.000001
-    },
 
-    temperature: {
-        C: "Celsius",
-        F: "Fahrenheit",
-        K: "Kelvin"
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+
+function displayTasks() {
+
+    taskList.innerHTML = "";
+
+    let filteredTasks = tasks;
+
+    if (currentFilter === "active") {
+        filteredTasks = tasks.filter(task => !task.completed);
     }
-};
 
+    if (currentFilter === "completed") {
+        filteredTasks = tasks.filter(task => task.completed);
+    }
 
-function updateUnits() {
+    filteredTasks.forEach(function (task) {
 
-    const selectedCategory = category.value;
-    const unitList = Object.keys(units[selectedCategory]);
+        const taskElement = document.createElement("div");
+        taskElement.className = "task";
 
-    fromUnit.innerHTML = "";
-    toUnit.innerHTML = "";
+        if (task.completed) {
+            taskElement.classList.add("completed");
+        }
 
-    unitList.forEach(function (unit) {
+        const content = document.createElement("div");
+        content.className = "task-content";
 
-        const option1 = document.createElement("option");
-        option1.value = unit;
-        option1.textContent = unit;
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
 
-        const option2 = document.createElement("option");
-        option2.value = unit;
-        option2.textContent = unit;
+        checkbox.addEventListener("change", function () {
+            task.completed = checkbox.checked;
+            saveTasks();
+            displayTasks();
+        });
 
-        fromUnit.appendChild(option1);
-        toUnit.appendChild(option2);
+        const text = document.createElement("span");
+        text.textContent = task.text;
+
+        content.appendChild(checkbox);
+        content.appendChild(text);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Supprimer";
+        deleteButton.className = "delete-btn";
+
+        deleteButton.addEventListener("click", function () {
+            tasks = tasks.filter(item => item.id !== task.id);
+            saveTasks();
+            displayTasks();
+        });
+
+        taskElement.appendChild(content);
+        taskElement.appendChild(deleteButton);
+
+        taskList.appendChild(taskElement);
     });
 
-    if (unitList.length > 1) {
-        toUnit.selectedIndex = 1;
-    }
 
-    result.value = "";
-    message.textContent = "";
+    const count = tasks.filter(task => !task.completed).length;
+
+    remainingTasks.textContent =
+        count + (count <= 1 ? " tâche restante" : " tâches restantes");
 }
 
 
-function toCelsius(value, unit) {
+function addTask() {
 
-    if (unit === "C") {
-        return value;
-    }
+    const text = taskInput.value.trim();
 
-    if (unit === "F") {
-        return (value - 32) * 5 / 9;
-    }
-
-    if (unit === "K") {
-        return value - 273.15;
-    }
-}
-
-
-function fromCelsius(value, unit) {
-
-    if (unit === "C") {
-        return value;
-    }
-
-    if (unit === "F") {
-        return (value * 9 / 5) + 32;
-    }
-
-    if (unit === "K") {
-        return value + 273.15;
-    }
-}
-
-
-function convert() {
-
-    const value = Number(amount.value);
-    const categoryValue = category.value;
-    const from = fromUnit.value;
-    const to = toUnit.value;
-
-    if (amount.value.trim() === "" || !Number.isFinite(value)) {
-        message.textContent = "Veuillez saisir une valeur valide.";
-        result.value = "";
+    if (text === "") {
+        errorMessage.textContent = "Veuillez saisir une tâche !";
         return;
     }
 
-    let convertedValue;
+    const newTask = {
+        id: Date.now(),
+        text: text,
+        completed: false
+    };
 
-    if (categoryValue === "length" || categoryValue === "mass") {
+    tasks.push(newTask);
 
-        const baseValue = value * units[categoryValue][from];
+    saveTasks();
 
-        convertedValue = baseValue / units[categoryValue][to];
+    taskInput.value = "";
+    errorMessage.textContent = "";
 
-    } else {
-
-        const celsiusValue = toCelsius(value, from);
-
-        if (celsiusValue < -273.15) {
-            message.textContent = "Valeur inférieure au zéro absolu.";
-            result.value = "";
-            return;
-        }
-
-        convertedValue = fromCelsius(celsiusValue, to);
-    }
-
-    result.value = Number(convertedValue.toFixed(4));
-
-    message.textContent =
-        value + " " + from + " = " + result.value + " " + to;
+    displayTasks();
 }
 
+addBtn.addEventListener("click", addTask);
 
-category.addEventListener("change", updateUnits);
 
-convertBtn.addEventListener("click", convert);
-
-swapBtn.addEventListener("click", function () {
-
-    const temporaryUnit = fromUnit.value;
-
-    fromUnit.value = toUnit.value;
-    toUnit.value = temporaryUnit;
-
-    if (amount.value.trim() !== "") {
-        convert();
+taskInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        addTask();
     }
 });
 
 
-updateUnits();
+filterButtons.forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+        currentFilter = button.dataset.filter;
+
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        displayTasks();
+    });
+});
+
+
+clearBtn.addEventListener("click", function () {
+
+    tasks = tasks.filter(task => !task.completed);
+
+    saveTasks();
+
+    displayTasks();
+});
+
+
+displayTasks();

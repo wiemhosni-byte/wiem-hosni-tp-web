@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Convertisseur d'unités</title>
+    <title>My To-Do List</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,50 +12,30 @@
 
     <div class="container">
 
-        <h1>Convertisseur d'unités</h1>
-        <p class="subtitle">Convertissez facilement vos unités</p>
+        <h1>My To-Do List</h1>
+        <p class="subtitle">Organisez vos tâches facilement !</p>
 
-        <div class="converter-box">
+        <div class="task-input">
+            <input type="text" id="taskInput"
+                   placeholder="Ajouter une nouvelle tâche...">
 
-            <label for="category">Catégorie :</label>
-
-            <select id="category">
-                <option value="length">Longueur</option>
-                <option value="mass">Masse</option>
-                <option value="temperature">Température</option>
-            </select>
-
-            <div class="conversion">
-
-                <div class="unit-box">
-                    <label for="fromUnit">De :</label>
-                    <input type="number" id="amount"
-                           placeholder="Entrez une valeur" step="any">
-
-                    <select id="fromUnit"></select>
-                </div>
-
-                <button id="swapBtn" title="Inverser les unités">⇄</button>
-
-                <div class="unit-box">
-                    <label for="toUnit">Vers :</label>
-                    <input type="text" id="result"
-                           placeholder="Résultat" readonly>
-
-                    <select id="toUnit"></select>
-                </div>
-
-            </div>
-
-            <button id="convertBtn" class="convert-btn">
-                Convertir
-            </button>
-
-            <p id="message"></p>
-
+            <button id="addBtn">Ajouter</button>
         </div>
 
-        <p class="footer-text">© 2026 - Convertisseur d'unités</p>
+        <p id="errorMessage"></p>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Toutes</button>
+            <button class="filter-btn" data-filter="active">À faire</button>
+            <button class="filter-btn" data-filter="completed">Terminées</button>
+        </div>
+
+        <div id="taskList"></div>
+
+        <div class="bottom">
+            <p id="remainingTasks">0 tâche restante</p>
+            <button id="clearBtn">Supprimer les tâches terminées</button>
+        </div>
 
     </div>
 
