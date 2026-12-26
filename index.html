@@ -4,41 +4,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My To-Do List</title>
+    <title>Mes projets Web | Wiem Hosni</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <div class="container">
+<header class="site-header">
+    <a class="brand" href="index.html">Wiem<span>.</span></a>
+    <p>TP Programmation Web 1</p>
+</header>
 
-        <h1>My To-Do List</h1>
-        <p class="subtitle">Organisez vos tâches facilement !</p>
+<main class="container">
+    <section class="hero">
+        <p class="eyebrow">PORTFOLIO ACADÉMIQUE</p>
+        <h1>Mes projets en <span>développement web</span></h1>
+        <p>Bienvenue ! Retrouvez ici les cinq projets réalisés avec HTML, CSS et JavaScript.</p>
+    </section>
 
-        <div class="task-input">
-            <input type="text" id="taskInput"
-                   placeholder="Ajouter une nouvelle tâche...">
+    <section class="project-grid">
+        <article class="card">
+            <span class="number">01</span>
+            <h2>CV & Portfolio</h2>
+            <p>Une présentation personnelle et mes compétences.</p>
+            <a class="button" href="cv-portfolio/portfolio.html">Découvrir</a>
+        </article>
 
-            <button id="addBtn">Ajouter</button>
-        </div>
+        <article class="card">
+            <span class="number">02</span>
+            <h2>Restaurant</h2>
+            <p>Un site vitrine avec menu et réservation.</p>
+            <a class="button" href="restaurant/index.html">Découvrir</a>
+        </article>
 
-        <p id="errorMessage"></p>
+        <article class="card">
+            <span class="number">03</span>
+            <h2>To-Do List</h2>
+            <p>Une application pour organiser les tâches.</p>
+            <a class="button" href="todo-list/index.html">Découvrir</a>
+        </article>
 
-        <div class="filters">
-            <button class="filter-btn active" data-filter="all">Toutes</button>
-            <button class="filter-btn" data-filter="active">À faire</button>
-            <button class="filter-btn" data-filter="completed">Terminées</button>
-        </div>
+        <article class="card">
+            <span class="number">04</span>
+            <h2>Convertisseur</h2>
+            <p>Convertir des unités de mesure.</p>
+            <a class="button" href="convertisseur/index.html">Découvrir</a>
+        </article>
 
-        <div id="taskList"></div>
+        <article class="card">
+            <span class="number">05</span>
+            <h2>Pierre - Feuille - Ciseaux</h2>
+            <p>Un jeu interactif contre l'ordinateur.</p>
+            <a class="button" href="pierre-feuille-ciseaux/index.html">Découvrir</a>
+        </article>
+    </section>
+</main>
 
-        <div class="bottom">
-            <p id="remainingTasks">0 tâche restante</p>
-            <button id="clearBtn">Supprimer les tâches terminées</button>
-        </div>
+<footer>
+     2026 Wiem Hosni — TP Programmation Web
+</footer>
 
-    </div>
-
-    <script src="script.js"></script>
 </body>
 </html>
