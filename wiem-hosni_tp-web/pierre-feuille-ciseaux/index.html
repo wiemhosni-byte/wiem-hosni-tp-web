@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pierre Feuille Ciseaux</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Pierre - Feuille - Ciseaux</h1>
+        <p class="subtitle">Jouez contre l'ordinateur !</p>
+
+        <div class="score-board">
+
+            <div class="score">
+                <h3>Vous</h3>
+                <p id="playerScore">0</p>
+            </div>
+
+            <div class="score">
+                <h3>Ordinateur</h3>
+                <p id="computerScore">0</p>
+            </div>
+
+        </div>
+
+        <h2>Choisissez votre symbole :</h2>
+
+        <div class="choices">
+
+            <button class="choice" data-choice="pierre">
+                ✊
+                <span>Pierre</span>
+            </button>
+
+            <button class="choice" data-choice="feuille">
+                ✋
+                <span>Feuille</span>
+            </button>
+
+            <button class="choice" data-choice="ciseaux">
+                ✌️
+                <span>Ciseaux</span>
+            </button>
+
+        </div>
+
+        <div class="result-box">
+
+            <p id="playerChoice">Votre choix : -</p>
+            <p id="computerChoice">Choix ordinateur : -</p>
+
+            <h2 id="result">Faites votre choix !</h2>
+
+        </div>
+
+        <p id="winner"></p>
+
+        <button id="resetBtn">Recommencer</button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Rose - Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">Maison <span>Rose</span></h2>
+
+        <button id="menuBtn" class="menu-btn">☰</button>
+
+        <ul id="navLinks">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#menu">Notre menu</a></li>
+            <li><a href="#reservation">Réservation</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero" id="accueil">
+    <div class="hero-content">
+        <p>BIENVENUE CHEZ MAISON ROSE</p>
+        <h1>Une expérience culinaire unique</h1>
+        <p>Découvrez des saveurs délicieuses dans une ambiance chaleureuse.</p>
+        <a href="#menu" class="btn">Découvrir notre menu</a>
+    </div>
+</section>
+
+<section class="section" id="apropos">
+    <h2 class="section-title">À propos de nous</h2>
+
+    <div class="about-box">
+        <p>
+            Maison Rose est un restaurant qui propose une cuisine
+            savoureuse et variée. Notre objectif est d'offrir à nos
+            clients une expérience agréable avec des plats préparés
+            avec soin et des ingrédients de qualité.
+        </p>
+    </div>
+</section>
+
+<section class="section" id="menu">
+    <h2 class="section-title">Notre Menu</h2>
+
+    <div class="menu-container">
+
+        <div class="menu-card">
+            <div class="food-icon">🍕</div>
+            <h3>Pizza Margherita</h3>
+            <p>Tomate, mozzarella et basilic frais.</p>
+            <strong>18 DT</strong>
+        </div>
+
+        <div class="menu-card">
+            <div class="food-icon">🍔</div>
+            <h3>Classic Burger</h3>
+            <p>Burger, fromage, salade et sauce maison.</p>
+            <strong>22 DT</strong>
+        </div>
+
+        <div class="menu-card">
+            <div class="food-icon">🍝</div>
+            <h3>Pasta Cream</h3>
+            <p>Pâtes à la crème et au parmesan.</p>
+            <strong>20 DT</strong>
+        </div>
+
+        <div class="menu-card">
+            <div class="food-icon">🍰</div>
+            <h3>Cheesecake</h3>
+            <p>Dessert crémeux aux fruits rouges.</p>
+            <strong>12 DT</strong>
+        </div>
+
+    </div>
+</section>
+
+<section class="section reservation" id="reservation">
+    <h2 class="section-title">Réservez votre table</h2>
+
+    <form id="reservationForm">
+
+        <input type="text" id="name" placeholder="Votre nom">
+
+        <input type="email" id="email" placeholder="Votre email">
+
+        <input type="date" id="date">
+
+        <input type="number" id="people"
+               placeholder="Nombre de personnes" min="1">
+
+        <button type="submit" class="btn">Réserver</button>
+
+        <p id="formMessage"></p>
+
+    </form>
+</section>
+
+<section class="section" id="contact">
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact-info">
+        <p>📍 Manouba, Tunisie</p>
+        <p>📞 +216 00 000 000</p>
+        <p>✉️ maisonrose@email.com</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Maison Rose - Tous droits réservés.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

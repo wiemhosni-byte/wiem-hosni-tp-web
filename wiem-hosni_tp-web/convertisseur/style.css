@@ -1,0 +1,148 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe3ef, #fff7fb);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    background-color: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #c85f91;
+    font-size: 30px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin: 12px 0 30px;
+}
+
+.converter-box {
+    background-color: #fff7fb;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #69364f;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e8c4d5;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+select:focus,
+input:focus {
+    outline: none;
+    border-color: #df83ad;
+}
+
+.conversion {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.unit-box {
+    flex: 1;
+    min-width: 0;
+}
+
+#swapBtn {
+    background-color: #f5d5e4;
+    color: #9f416d;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#swapBtn:hover {
+    background-color: #edbad2;
+}
+
+.convert-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 25px;
+    background-color: #df83ad;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.convert-btn:hover {
+    background-color: #c85f91;
+}
+
+#message {
+    text-align: center;
+    margin-top: 18px;
+    font-weight: bold;
+    color: #9f416d;
+    overflow-wrap: anywhere;
+}
+
+.footer-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #999;
+    font-size: 13px;
+}
+
+@media (max-width: 550px) {
+    .container {
+        padding: 20px;
+    }
+
+    .conversion {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #swapBtn {
+        align-self: center;
+        margin: 0 0 10px;
+        transform: rotate(90deg);
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
